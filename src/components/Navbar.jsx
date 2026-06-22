@@ -1,12 +1,14 @@
 import { auth } from "../firebase";
 import { signOut } from "firebase/auth";
-import { useState } from "react";
 
-function Navbar({ cart = [], setShowCart }) {
+function Navbar({
 
-const [location,setLocation]=useState(
-"Madhapur"
-);
+cart,
+setShowCart,
+setShowProfile,
+setShowOrders
+
+}){
 
 const logout=async()=>{
 
@@ -19,121 +21,159 @@ window.location.reload();
 return(
 
 <nav
-
 className="
 navbar
 navbar-dark
 bg-dark
-px-4
-shadow
 sticky-top
+shadow
+py-3
 "
-
 >
 
-<div className="d-flex align-items-center">
+<div className="container-fluid">
 
 <span
 className="
 navbar-brand
-text-warning
 fw-bold
 fs-3
-me-4
 "
+style={{
+color:"#ff7b00"
+}}
 >
-
-Flechazo Gold
+ Flechazo Gold
 
 </span>
+
+
+<div
+className="
+d-flex
+align-items-center
+gap-2
+flex-wrap
+"
+>
 
 
 <select
 
-className="form-select"
+className="
+btn
+btn-outline-light
+rounded-pill
+"
 
 style={{
 
-width:"180px"
+width:"170px",
+
+height:"45px"
 
 }}
 
-value={location}
-
-onChange={(e)=>
-setLocation(
-e.target.value
-)
-}
-
 >
 
-<option>Madhapur</option>
+<option>
 
-<option>Gachibowli</option>
+📍 Vijayawada
 
-<option>Kukatpally</option>
+</option>
 
-<option>Hitech City</option>
+<option>
 
-<option>Kondapur</option>
+📍 Hyderabad
 
-<option>Banjara Hills</option>
+</option>
 
-<option>Jubilee Hills</option>
+<option>
 
-<option>Ameerpet</option>
+📍 Bangalore
+
+</option>
+
+<option>
+
+📍 Chennai
+
+</option>
+
+<option>
+
+📍 Mumbai
+
+</option>
 
 </select>
 
-</div>
 
-
-<div className="d-flex gap-3">
 
 <button
 
-className="btn btn-warning position-relative"
+className="
+btn
+btn-outline-light
+rounded-pill
+"
 
 onClick={()=>
 
-setShowCart(
-true
-)
+setShowCart(true)
 
 }
 
 >
 
-🛒 Cart
-
-{
-
-cart.length>0 && (
-
-<span
-
-className="
-position-absolute
-top-0
-start-100
-translate-middle
-badge
-rounded-pill
-bg-danger
-"
-
->
-
-{cart.length}
-
-</span>
-
-)
-
-}
+🛒 Cart ({cart.length})
 
 </button>
+
+
+
+<button
+
+className="
+btn
+btn-outline-light
+rounded-pill
+"
+
+onClick={()=>
+
+setShowOrders(true)
+
+}
+
+>
+
+📦 Orders
+
+</button>
+
+
+
+<button
+
+className="
+btn
+btn-outline-light
+rounded-pill
+"
+
+onClick={()=>
+
+setShowProfile(true)
+
+}
+
+>
+
+👤 Profile
+
+</button>
+
 
 
 <button
@@ -141,6 +181,7 @@ bg-danger
 className="
 btn
 btn-outline-warning
+rounded-pill
 "
 
 onClick={logout}
@@ -150,6 +191,8 @@ onClick={logout}
 Logout
 
 </button>
+
+</div>
 
 </div>
 

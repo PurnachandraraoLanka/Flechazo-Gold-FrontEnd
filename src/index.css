@@ -57,18 +57,25 @@ overflow-x: hidden;
 
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
 }
 
+body{
+overflow-x:hidden;
+background:#ffffff;
+font-family:Poppins,sans-serif;
+}
+
+#root{
+width:100%;
+max-width:100%;
+min-height:100vh;
+margin:0;
+border:none;
+}
 h1,
 h2 {
   font-family: var(--heading);

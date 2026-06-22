@@ -1,4 +1,10 @@
 import Navbar from "../components/Navbar";
+import Cart from "./Cart";
+import Profile from "./Profile";
+import Orders from "./Orders";
+import "./Home.css";
+
+import { useState } from "react";
 
 import biryani1 from "../assets/images/biryani1.avif";
 import biryani2 from "../assets/images/biryani2.avif";
@@ -47,14 +53,22 @@ import drink10 from "../assets/images/drink10.avif";
 import drink11 from "../assets/images/drink11.avif";
 import drink12 from "../assets/images/drink12.avif";
 
-import { useState } from "react";
-
 function Home(){
 
 const [cart,setCart]=useState([]);
 const [showCart,setShowCart]=useState(false);
+const [showProfile,setShowProfile]=useState(false);
+const [showOrders,setShowOrders]=useState(false);
 
-const images=[
+const [profile,setProfile]=useState({
+name:"",
+phone:"",
+address:""
+});
+
+const [orders,setOrders]=useState([]);
+
+const slider=[
 biryani1,
 biryani2,
 biryani3,
@@ -62,7 +76,7 @@ starter1,
 starter2
 ];
 
-const categories=[
+const foods=[
 image1,image2,image3,
 image4,image5,image6,
 drink1,drink2,drink3,
@@ -78,79 +92,126 @@ drink10,drink11,drink12,
 image25,image26,image27
 ];
 
+const prices=[
+149,179,199,
+229,249,279,
+299,349
+];
 
-const addToCart=(item,index)=>{
+const addToCart=(img,index)=>{
 
-const food={
-
-id:index,
-
-image:item,
-
+setCart([
+...cart,
+{
+id:Date.now(),
+image:img,
 name:`Food ${index+1}`,
-
-price:[
-149,
-179,
-199,
-229,
-249,
-279,
-299
-][index%7]
+price:prices[index%8]
+}
+]);
 
 };
 
-setCart(
+if(showCart){
 
-[...cart,food]
+return(
 
-);
+<Cart
 
-};
-const removeFromCart=(id)=>{
+cart={cart}
+
+setCart={setCart}
+
+orders={orders}
+
+setOrders={setOrders}
+
+profile={profile}
+
+setShowProfile={setShowProfile}
+
+setShowOrders={setShowOrders}
+
+setShowCart={setShowCart}
+
+removeFromCart={(id)=>
 
 setCart(
 
 cart.filter(
-(item)=>
+item=>
+
 item.id!==id
+
 )
 
-);
+)
 
-};
-
-return(
-
-<div className="bg-light min-vh-100">
-
-<Navbar
-
-cart={cart}
-
-setShowCart={
-setShowCart
 }
 
 />
 
-{/* AUTO SLIDER */}
+);
+
+}
+
+if(showProfile){
+
+return(
+
+<Profile
+profile={profile}
+setProfile={setProfile}
+setShowProfile={setShowProfile}
+/>
+
+);
+
+}
+
+if(showOrders){
+
+return(
+
+<Orders
+orders={orders}
+profile={profile}
+setShowOrders={setShowOrders}
+/>
+
+);
+
+}
+
+return(
+
+<div
+style={{
+background:"#faf7ef"
+}}
+>
+
+<Navbar
+cart={cart}
+orders={orders}
+setShowCart={setShowCart}
+setShowProfile={setShowProfile}
+setShowOrders={setShowOrders}
+/>
+
+<div style={{paddingTop:"90px"}}>
 
 <div
 id="foodSlider"
 className="carousel slide"
 data-bs-ride="carousel"
-data-bs-interval="2000"
-data-bs-pause="false"
 >
 
 <div className="carousel-inner">
 
 {
 
-images.map(
-(image,index)=>(
+slider.map((img,index)=>(
 
 <div
 key={index}
@@ -158,19 +219,17 @@ className={`carousel-item ${index===0?"active":""}`}
 >
 
 <img
-src={image}
-className="d-block w-100"
+src={img}
+className="w-100"
 style={{
-height:"55vh",
+height:"80vh",
 objectFit:"cover"
 }}
 />
 
 </div>
 
-)
-
-)
+))
 
 }
 
@@ -179,253 +238,57 @@ objectFit:"cover"
 </div>
 
 
-{/* INSTALL */}
+<div className="container my-5">
 
 <div
-className="
-container
-d-flex
-justify-content-center
-mt-5
-"
->
+className="rounded-5 p-5 shadow"
 
-<div
-className="
-card
-shadow
-rounded-5
-p-4
-"
 style={{
-width:"75%"
+background:
+"linear-gradient(to right,#d4af37,#f4d06f)"
 }}
 >
 
-<div className="row align-items-center">
+<h1 className="fw-bold">
 
-<div className="col-md-8">
+🍽 Flechazo Gold
 
-<h2>
+</h1>
 
-Flechazo Gold App
+<p className="fs-5">
 
-</h2>
-
-<p>
-
-Order your favourite food faster.
+Premium Restaurant • Fast Delivery • Luxury Experience
 
 </p>
 
 </div>
 
-<div className="col-md-4 text-end">
-
-<button
-className="
-btn
-btn-warning
-btn-lg
-"
->
-
-Install
-
-</button>
-
-</div>
-
-</div>
-
-</div>
-
 </div>
 
 
-{/* CART */}
+<div className="container">
 
-{
-
-showCart && (
-
-<div className="container mt-5">
-
-<div className="card shadow p-4 rounded-5">
-
-<h2 className="mb-4">
-
-🛒 My Cart
-
-</h2>
-
-{
-
-cart.length===0 ?
-
-(
-
-<h4 className="text-center">
-
-No Items Added
-
-</h4>
-
-)
-
-:
-
-(
-
-<>
-
-{
-
-cart.map(
-(item)=>(
-
-<div
-
-key={item.id}
-
-className="d-flex justify-content-between align-items-center mb-4"
-
->
-
-<div className="d-flex align-items-center">
-
-<img
-
-src={item.image}
-
+<h1
+className="text-center fw-bold mb-5"
 style={{
-
-width:"90px",
-height:"90px",
-objectFit:"cover",
-borderRadius:"20px"
-
+color:"#b8860b"
 }}
-
-/>
-
-<div className="ms-3">
-
-<h5>
-
-{item.name}
-
-</h5>
-
-<h6 className="text-warning">
-
-₹{item.price}
-
-</h6>
-
-</div>
-
-</div>
-
-<button
-
-className="btn btn-danger"
-
-onClick={()=>
-
-removeFromCart(
-item.id
-)
-
-}
-
 >
 
-Remove
-
-</button>
-
-</div>
-
-)
-
-)
-
-}
-
-<hr/>
-
-<h4>
-
-Total ₹{
-
-cart.reduce(
-
-(sum,item)=>
-
-sum+item.price,
-
-0
-
-)
-
-}
-
-</h4>
-
-<button
-
-className="btn btn-success w-100 mt-3"
-
->
-
-Buy Items
-
-</button>
-
-</>
-
-)
-
-}
-
-</div>
-
-</div>
-
-)
-
-}
-
-
-{/* FOOD CARDS */}
-
-<div className="container mt-5">
-
-<h2
-className="
-text-center
-fw-bold
-mb-5
-"
->
 Popular Foods
-</h2>
+
+</h1>
 
 <div className="row">
 
 {
 
-categories.map(
+foods.map(
 (item,index)=>(
 
 <div
 key={index}
-
-className="
-col-md-4
-mb-5
-"
+className="col-lg-4 mb-5"
 >
 
 <div
@@ -433,20 +296,14 @@ mb-5
 className="
 card
 border-0
+shadow-lg
 rounded-5
-h-100
-text-center
+overflow-hidden
 food-card
 "
 
 style={{
-
-transition:
-"all 0.4s ease",
-
-cursor:
-"pointer"
-
+background:"#fff"
 }}
 
 >
@@ -455,62 +312,65 @@ cursor:
 
 src={item}
 
-className="
-card-img-top
-rounded-top-5
-"
+className="food-image"
 
 style={{
-height:"230px",
+
+height:"280px",
+
 objectFit:"cover"
+
 }}
 
 />
 
-<div className="card-body">
+<div className="card-body text-center">
 
-<h5>
+<h4
+style={{
+color:"#000"
+}}
+>
 
 Food {index+1}
 
-</h5>
+</h4>
 
-<p
-className="
-text-warning
-fw-bold
-fs-5
-"
+<h2
+style={{
+color:"#111"
+}}
 >
 
-₹{
-[
-149,
-179,
-199,
-229,
-249,
-279,
-299,
-349
-][index%8]
-}
+₹{prices[index%8]}/-
 
-</p>
+</h2>
 
-<p>
+<div
+style={{
+color:"#d4af37",
+fontSize:"22px"
+}}
+>
 
-⭐⭐⭐⭐☆
+★★★★★
 
-</p>
+</div>
 
 <button
 
 className="
 btn
-btn-warning
 w-100
+mt-3
+rounded-pill
 "
+
+style={{
+background:"#d4af37",
+color:"#000",
+fontWeight:"700"
+}}
 
 onClick={()=>
 
@@ -538,6 +398,32 @@ index
 )
 
 }
+
+</div>
+
+</div>
+
+
+<div
+className="text-center p-5 mt-5"
+
+style={{
+background:"#111",
+color:"#d4af37"
+}}
+>
+
+<h2>
+
+Flechazo Gold
+
+</h2>
+
+<p>
+
+Luxury Restaurant Experience
+
+</p>
 
 </div>
 
